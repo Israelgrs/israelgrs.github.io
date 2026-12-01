@@ -1,13 +1,13 @@
 import { tr } from '../i18n.js';
 import { heading } from '../dom.js';
-import { profile } from '../data/profile.js';
 import { work } from '../data/work.js';
-import { mountApiClient } from '../widgets/api-client.js';
+import { nodes, edges } from '../data/architecture.js';
+import { mountMap } from '../widgets/map.js';
 
 const title = tr("Products I've shipped", 'Produtos que entreguei');
-const lead = tr('Call my work like an API: pick an endpoint and follow the request.', 'Consuma meu trabalho como uma API: escolha um endpoint e acompanhe a requisição.');
+const lead = tr('Pick a product to see the pieces I worked on, or click a piece to see where I used it.', 'Escolha um produto para ver as peças em que trabalhei, ou clique em uma peça para ver onde usei.');
 
 export function render(root) {
-  root.innerHTML = `<div class="wrap">${heading(title, lead)}<div data-client></div></div>`;
-  return mountApiClient(root.querySelector('[data-client]'), work, profile);
+  root.innerHTML = `<div class="wrap">${heading(title, lead)}<div data-map></div></div>`;
+  mountMap(root.querySelector('[data-map]'), { nodes, edges, products: work });
 }

@@ -4,13 +4,14 @@ import { existsSync } from 'node:fs';
 import { t, tr } from '../js/i18n.js';
 import { h } from '../js/dom.js';
 import { createQueue } from '../js/widgets/queue-core.js';
-import { createApi, traceLength } from '../js/widgets/api-core.js';
 import { workdayOverlap } from '../js/widgets/overlap-core.js';
 import { profile } from '../js/data/profile.js';
 import { work } from '../js/data/work.js';
 import { projects } from '../js/data/projects.js';
 import { experience } from '../js/data/experience.js';
 import * as fragments from '../js/data/fragments.js';
+import { nodes, edges } from '../js/data/architecture.js';
+import { edgePath, isEdgeLit, litNodes } from '../js/widgets/map-core.js';
 
 test('t resolves both languages and passes plain strings through', () => {
   assert.equal(t(tr('hi', 'oi'), 'pt'), 'oi');
@@ -31,7 +32,7 @@ test('every translated string has both languages', () => {
     }
     Object.values(v).forEach(walk);
   };
-  [profile, work, projects, experience, { ...fragments }].forEach(walk);
+  [profile, work, projects, experience, nodes, { ...fragments }].forEach(walk);
   assert.ok(seen > 30);
 });
 
@@ -77,33 +78,24 @@ test('overlap follows New York daylight saving time', () => {
   assert.equal(at('2026-12-01T12:00:00Z'), 7);
 });
 
-test('every product endpoint answers 200 with its own data', () => {
-  const api = createApi(work, profile);
-  for (const p of work) {
-    const r = api.send(p.key);
-    assert.equal(r.status, 200);
-    assert.equal(r.body.name, p.name);
-    assert.equal(r.body.built.length, p.built.length);
-    assert.equal(Object.keys(r.body.links).length, p.links.length);
-  }
-});
-
-test('contact is accepted, deleting production is not', () => {
-  const api = createApi(work, profile);
-  const contact = api.send('contact');
-  assert.equal(contact.status, 202);
-  assert.equal(contact.body.links.LinkedIn, profile.linkedin);
-  assert.equal('Email' in contact.body.links, Boolean(profile.email));
-  assert.equal(api.send('delete').status, 403);
-});
-
-test('endpoint ids are unique and traces start at zero', () => {
-  const api = createApi(work, profile);
-  const ids = api.endpoints.map((e) => e.id);
+test('the map only refers to pieces and products that exist', () => {
+  const ids = nodes.map((n) => n.id);
+  const keys = work.map((p) => p.key);
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of ids) {
-    const { trace } = api.send(id);
-    assert.equal(trace[0].start, 0);
-    assert.ok(traceLength(trace) >= trace[0].duration);
-  }
+  edges.flat().forEach((id) => assert.ok(ids.includes(id), id));
+  nodes.forEach((n) => Object.keys(n.usedIn).forEach((k) => assert.ok(keys.includes(k), k)));
+});
+
+test('every product lights at least one piece', () => {
+  for (const p of work) assert.ok(litNodes(nodes, { type: 'product', id: p.key }).size > 0, p.key);
+});
+
+test('a product lights edges between its pieces, a piece lights its own edges', () => {
+  const product = { type: 'product', id: 'ploomes' };
+  const lit = litNodes(nodes, product);
+  assert.ok(isEdgeLit(['web', 'api'], lit, product));
+  assert.ok(!isEdgeLit(['api', 'ai'], lit, product));
+  const node = { type: 'node', id: 'db' };
+  assert.ok(isEdgeLit(['cache', 'db'], litNodes(nodes, node), node));
+  assert.equal(edgePath({ x: 1, y: 2 }, { x: 5, y: 2 }), 'M1 2 L5 2');
 });

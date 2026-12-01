@@ -25,7 +25,8 @@ node --test
 | What | Where |
 |---|---|
 | Name, role, links, email (optional) | `js/data/profile.js` |
-| Products (API client endpoints) | `js/data/work.js` |
+| Products | `js/data/work.js` |
+| Architecture map (pieces and where each was used) | `js/data/architecture.js` |
 | Open-source projects | `js/data/projects.js` |
 | Experience timeline | `js/data/experience.js` |
 | Terminal and stack | `js/data/fragments.js` |
