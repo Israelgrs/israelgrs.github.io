@@ -1,18 +1,8 @@
 // Pure helpers for the architecture map. A selection is { type: 'product' | 'node', id }.
-
-// Tools of a piece used in a product. Only pieces with `toolUse` know this.
-export function toolsFor(node, product) {
-  return node.toolUse ? node.tools.filter((tool) => node.toolUse[tool]?.includes(product)) : [];
-}
-
-export function isUsed(node, product) {
-  return product in node.usedIn || toolsFor(node, product).length > 0;
-}
-
 export function litNodes(nodes, selection) {
   const lit = selection.type === 'node'
     ? nodes.filter((n) => n.id === selection.id)
-    : nodes.filter((n) => isUsed(n, selection.id));
+    : nodes.filter((n) => selection.id in n.usedIn);
   return new Set(lit.map((n) => n.id));
 }
 
