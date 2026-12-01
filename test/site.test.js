@@ -11,7 +11,7 @@ import { projects } from '../js/data/projects.js';
 import { experience } from '../js/data/experience.js';
 import * as fragments from '../js/data/fragments.js';
 import { nodes, edges } from '../js/data/architecture.js';
-import { edgePath, isEdgeLit, litNodes } from '../js/widgets/map-core.js';
+import { edgePath, isEdgeLit, litNodes, toolsFor } from '../js/widgets/map-core.js';
 
 test('t resolves both languages and passes plain strings through', () => {
   assert.equal(t(tr('hi', 'oi'), 'pt'), 'oi');
@@ -83,6 +83,10 @@ test('the map only refers to pieces and products that exist', () => {
   const keys = work.map((p) => p.key);
   assert.equal(new Set(ids).size, ids.length);
   edges.flat().forEach((id) => assert.ok(ids.includes(id), id));
+  nodes.forEach((n) => Object.entries(n.toolUse ?? {}).forEach(([tool, used]) => {
+    assert.ok(n.tools.includes(tool), tool);
+    used.forEach((k) => assert.ok(keys.includes(k), k));
+  }));
   nodes.forEach((n) => Object.keys(n.usedIn).forEach((k) => assert.ok(keys.includes(k), k)));
 });
 
@@ -98,4 +102,12 @@ test('a product lights edges between its pieces, a piece lights its own edges', 
   const node = { type: 'node', id: 'db' };
   assert.ok(isEdgeLit(['cache', 'db'], litNodes(nodes, node), node));
   assert.equal(edgePath({ x: 1, y: 2 }, { x: 5, y: 2 }), 'M1 2 L5 2');
+});
+
+test('each product lists only the databases it uses', () => {
+  const db = nodes.find((n) => n.id === 'db');
+  assert.deepEqual(toolsFor(db, 'ploomes'), ['SQL Server', 'MongoDB']);
+  assert.deepEqual(toolsFor(db, 'haistack'), ['PostgreSQL', 'MySQL', 'MongoDB']);
+  assert.deepEqual(toolsFor(db, 'truckpag'), ['MongoDB']);
+  assert.ok(litNodes(nodes, { type: 'product', id: 'iconic' }).has('db'));
 });

@@ -5,6 +5,7 @@ const integrations = tr('Integrations', 'Integrações');
 const cache = tr('Caching', 'Cache');
 
 // x and y are the centre of each piece, in % of the map (wide screens only).
+// toolUse: optional, tool -> product keys. Use it when each tool belongs to different products.
 // usedIn: product key from work.js -> what was done there. Left empty, the piece shows "to be filled in".
 export const nodes = [
   {
@@ -31,7 +32,15 @@ export const nodes = [
     usedIn: { haistack: tr('Prompt-engineered AI features', 'Funcionalidades com engenharia de prompt') }
   },
   { id: 'cache', x: 63, y: 40, label: tr('Cache', 'Cache'), tools: ['Redis'], usedIn: { ploomes: cache, haistack: cache, pamcard: cache, truckpag: cache, iconic: cache } },
-  { id: 'db', x: 89, y: 40, label: tr('Databases', 'Bancos de dados'), tools: ['SQL Server', 'PostgreSQL', 'MongoDB', 'MySQL'], usedIn: {} },
+  {
+    id: 'db', x: 89, y: 40, label: tr('Databases', 'Bancos de dados'), tools: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB'], usedIn: {},
+    toolUse: {
+      'SQL Server': ['ploomes'],
+      PostgreSQL: ['haistack'],
+      MySQL: ['haistack'],
+      MongoDB: ['ploomes', 'haistack', 'pamcard', 'truckpag', 'iconic']
+    }
+  },
   { id: 'broker', x: 37, y: 69, label: tr('Messaging', 'Mensageria'), tools: ['Apache Kafka', 'RabbitMQ'], usedIn: { ploomes: tr('Asynchronous messaging', 'Mensageria assíncrona') } },
   {
     id: 'pipelines', x: 63, y: 69, label: tr('Data pipelines', 'Pipelines de dados'), tools: ['Python', 'Apache Airflow'],
