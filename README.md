@@ -24,8 +24,8 @@ node --test
 
 | What | Where |
 |---|---|
-| Name, role, links, email | `js/data/profile.js` |
-| Apps inside the phone | `js/data/work.js` |
+| Name, role, links, email (optional) | `js/data/profile.js` |
+| Products (API client endpoints) | `js/data/work.js` |
 | Open-source projects | `js/data/projects.js` |
 | Experience timeline | `js/data/experience.js` |
 | Terminal and stack | `js/data/fragments.js` |

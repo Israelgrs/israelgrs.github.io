@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { t, tr } from '../js/i18n.js';
 import { h } from '../js/dom.js';
 import { createQueue } from '../js/widgets/queue-core.js';
+import { createApi, traceLength } from '../js/widgets/api-core.js';
 import { workdayOverlap } from '../js/widgets/overlap-core.js';
 import { profile } from '../js/data/profile.js';
 import { work } from '../js/data/work.js';
@@ -37,7 +38,7 @@ test('every translated string has both languages', () => {
 test('links are https and the photo exists', () => {
   const urls = [profile.github, profile.linkedin, ...projects.map((p) => p.url), ...work.flatMap((w) => w.links.map((l) => l[1]))];
   urls.forEach((u) => assert.match(u, /^https:\/\//));
-  assert.ok(existsSync(new URL(`../${profile.photo}`, import.meta.url)));
+  assert.ok(existsSync(new URL('../assets/portrait.jpg', import.meta.url)));
 });
 
 test('queue acks messages after the work time', () => {
@@ -74,4 +75,35 @@ test('overlap follows New York daylight saving time', () => {
   const at = (d) => workdayOverlap('America/Sao_Paulo', 'America/New_York', new Date(d)).hours;
   assert.equal(at('2026-07-01T12:00:00Z'), 8);
   assert.equal(at('2026-12-01T12:00:00Z'), 7);
+});
+
+test('every product endpoint answers 200 with its own data', () => {
+  const api = createApi(work, profile);
+  for (const p of work) {
+    const r = api.send(p.key);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.name, p.name);
+    assert.equal(r.body.built.length, p.built.length);
+    assert.equal(Object.keys(r.body.links).length, p.links.length);
+  }
+});
+
+test('contact is accepted, deleting production is not', () => {
+  const api = createApi(work, profile);
+  const contact = api.send('contact');
+  assert.equal(contact.status, 202);
+  assert.equal(contact.body.links.LinkedIn, profile.linkedin);
+  assert.equal('Email' in contact.body.links, Boolean(profile.email));
+  assert.equal(api.send('delete').status, 403);
+});
+
+test('endpoint ids are unique and traces start at zero', () => {
+  const api = createApi(work, profile);
+  const ids = api.endpoints.map((e) => e.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) {
+    const { trace } = api.send(id);
+    assert.equal(trace[0].start, 0);
+    assert.ok(traceLength(trace) >= trace[0].duration);
+  }
 });
