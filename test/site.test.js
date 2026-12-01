@@ -106,7 +106,7 @@ test('a product lights edges between its pieces, a piece lights its own edges', 
 
 test('each product lists only the databases it uses', () => {
   const db = nodes.find((n) => n.id === 'db');
-  assert.deepEqual(toolsFor(db, 'ploomes'), ['SQL Server', 'MongoDB']);
+  assert.deepEqual(toolsFor(db, 'ploomes'), ['SQL Server', 'PostgreSQL', 'MongoDB']);
   assert.deepEqual(toolsFor(db, 'haistack'), ['PostgreSQL', 'MySQL', 'MongoDB']);
   assert.deepEqual(toolsFor(db, 'truckpag'), ['MongoDB']);
   assert.ok(litNodes(nodes, { type: 'product', id: 'iconic' }).has('db'));

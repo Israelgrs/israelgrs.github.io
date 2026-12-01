@@ -36,7 +36,7 @@ export const nodes = [
     id: 'db', x: 89, y: 40, label: tr('Databases', 'Bancos de dados'), tools: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB'], usedIn: {},
     toolUse: {
       'SQL Server': ['ploomes'],
-      PostgreSQL: ['haistack'],
+      PostgreSQL: ['ploomes', 'haistack'],
       MySQL: ['haistack'],
       MongoDB: ['ploomes', 'haistack', 'pamcard', 'truckpag', 'iconic']
     }
