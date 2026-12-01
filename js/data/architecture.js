@@ -2,12 +2,13 @@ import { tr } from '../i18n.js';
 
 const backend = tr('Entire backend infrastructure and APIs', 'Toda a infraestrutura de backend e as APIs');
 const integrations = tr('Integrations', 'Integrações');
+const cache = tr('Caching', 'Cache');
 
 // x and y are the centre of each piece, in % of the map (wide screens only).
 // usedIn: product key from work.js -> what was done there. Left empty, the piece shows "to be filled in".
 export const nodes = [
   {
-    id: 'web', x: 11, y: 40, label: tr('Web app', 'App web'), tools: ['Vue.js'],
+    id: 'web', x: 11, y: 40, label: tr('Web app', 'App web'), tools: ['ReactJS'],
     usedIn: { ploomes: tr('Full-stack development', 'Desenvolvimento full-stack') }
   },
   {
@@ -29,9 +30,9 @@ export const nodes = [
     id: 'ai', x: 63, y: 11, label: tr('AI features', 'Recursos de IA'), tools: [tr('Prompt engineering', 'Engenharia de prompt'), 'Python'],
     usedIn: { haistack: tr('Prompt-engineered AI features', 'Funcionalidades com engenharia de prompt') }
   },
-  { id: 'cache', x: 63, y: 40, label: tr('Cache', 'Cache'), tools: ['Redis'], usedIn: {} },
+  { id: 'cache', x: 63, y: 40, label: tr('Cache', 'Cache'), tools: ['Redis'], usedIn: { ploomes: cache, haistack: cache, pamcard: cache, truckpag: cache, iconic: cache } },
   { id: 'db', x: 89, y: 40, label: tr('Databases', 'Bancos de dados'), tools: ['SQL Server', 'PostgreSQL', 'MongoDB', 'MySQL'], usedIn: {} },
-  { id: 'broker', x: 37, y: 69, label: tr('Messaging', 'Mensageria'), tools: ['Apache Kafka', 'RabbitMQ'], usedIn: {} },
+  { id: 'broker', x: 37, y: 69, label: tr('Messaging', 'Mensageria'), tools: ['Apache Kafka', 'RabbitMQ'], usedIn: { ploomes: tr('Asynchronous messaging', 'Mensageria assíncrona') } },
   {
     id: 'pipelines', x: 63, y: 69, label: tr('Data pipelines', 'Pipelines de dados'), tools: ['Python', 'Apache Airflow'],
     usedIn: {
