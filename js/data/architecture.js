@@ -50,7 +50,15 @@ export const nodes = [
     }
   },
   { id: 'cloud', x: 24, y: 92, wide: true, label: tr('Cloud & delivery', 'Cloud e entrega'), tools: ['AWS', 'Docker', 'Kubernetes', 'Heroku', 'Bitbucket Pipelines', 'GitLab'], usedIn: {} },
-  { id: 'ops', x: 76, y: 92, wide: true, label: tr('Observability', 'Observabilidade'), tools: ['Datadog', 'Dynatrace', 'New Relic', 'LogDNA'], usedIn: {} }
+  {
+    id: 'ops', x: 76, y: 92, wide: true, label: tr('Observability', 'Observabilidade'), tools: ['Datadog', 'Dynatrace', 'New Relic', 'LogDNA'], usedIn: {},
+    toolUse: {
+      Datadog: ['ploomes'],
+      Dynatrace: ['ploomes'],
+      'New Relic': ['haistack', 'pamcard', 'truckpag', 'iconic'],
+      LogDNA: ['haistack', 'pamcard', 'truckpag', 'iconic']
+    }
+  }
 ];
 
 export const edges = [

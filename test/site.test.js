@@ -111,3 +111,10 @@ test('each product lists only the databases it uses', () => {
   assert.deepEqual(toolsFor(db, 'truckpag'), ['MongoDB']);
   assert.ok(litNodes(nodes, { type: 'product', id: 'iconic' }).has('db'));
 });
+
+test('observability covers every product, with its own tools', () => {
+  const ops = nodes.find((n) => n.id === 'ops');
+  for (const p of work) {
+    assert.deepEqual(toolsFor(ops, p.key), p.key === 'ploomes' ? ['Datadog', 'Dynatrace'] : ['New Relic', 'LogDNA']);
+  }
+});
