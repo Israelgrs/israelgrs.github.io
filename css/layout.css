@@ -78,8 +78,10 @@
 #footer { border-top: 1px solid var(--line); padding-block: 72px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
 .foot h2 { font: 800 clamp(30px, 5vw, 48px)/1.1 var(--display); letter-spacing: -.02em; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; font: 500 14px/1.6 var(--mono); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font: 500 14px/1.6 var(--mono); }
 .foot-note { margin-top: 12px; color: var(--muted); }
+.cta { padding: 12px 18px; background: var(--accent); color: var(--bg); font: 600 14px/1.2 var(--body); transition: background .2s; }
+.cta:hover { background: var(--text); }
 
 @media (max-width: 720px) {
   .cards { grid-template-columns: 1fr; }

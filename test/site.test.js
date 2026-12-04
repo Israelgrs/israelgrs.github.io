@@ -37,7 +37,7 @@ test('every translated string has both languages', () => {
 });
 
 test('links are https and the photo exists', () => {
-  const urls = [profile.github, profile.linkedin, ...projects.map((p) => p.url), ...work.flatMap((w) => w.links.map((l) => l[1]))];
+  const urls = [profile.github, profile.linkedin, profile.calendly, ...projects.map((p) => p.url), ...work.flatMap((w) => w.links.map((l) => l[1]))];
   urls.forEach((u) => assert.match(u, /^https:\/\//));
   assert.ok(existsSync(new URL('../assets/portrait.jpg', import.meta.url)));
 });
