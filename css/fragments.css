@@ -12,9 +12,9 @@
 @keyframes blink { to { opacity: 0; } }
 
 .mq { display: grid; grid-template-columns: auto 1fr 150px; gap: 20px; align-items: center; border: 1px solid var(--line); padding: 20px; min-height: 270px; }
-.mq-publish { background: var(--accent); color: #000; font: 600 14px/1 var(--body); padding: 14px 16px; }
+.mq-publish { background: var(--accent); color: var(--bg); font: 600 14px/1 var(--body); padding: 14px 16px; }
 .mq-publish:disabled { opacity: .4; cursor: not-allowed; }
-.mq-lane { display: flex; flex-wrap: wrap; gap: 6px; align-content: center; min-height: 100px; padding: 12px; border-block: 1px dashed #333; }
+.mq-lane { display: flex; flex-wrap: wrap; gap: 6px; align-content: center; min-height: 100px; padding: 12px; border-block: 1px dashed var(--line-strong); }
 .mq-lane i { width: 16px; height: 16px; background: var(--text); animation: pop .2s; }
 .mq-lane i.retry { background: var(--danger); }
 .mq-workers { display: grid; gap: 10px; }
@@ -30,15 +30,15 @@
 .tz { display: grid; gap: 18px; padding-block: 10px; }
 .tz-row { display: grid; grid-template-columns: 92px 1fr 48px; gap: 14px; align-items: center; }
 .tz-track { position: relative; height: 22px; border: 1px solid var(--line); }
-.tz-track i { position: absolute; inset-block: 3px; background: #3a3a3a; }
+.tz-track i { position: absolute; inset-block: 3px; background: var(--line-strong); }
 .tz-track i.both { background: var(--accent); }
-.tz-track s { position: absolute; inset-block: -5px; width: 2px; background: #fff; }
+.tz-track s { position: absolute; inset-block: -5px; width: 2px; background: var(--text); }
 .tz-row time { color: var(--text); text-align: right; }
 
 .words { margin: auto; font: 700 30px/1.25 var(--display); text-align: center; }
-.words span { display: block; color: #666; }
-.words span:nth-child(2) { color: #aaa; }
-.words span:nth-child(3) { color: #fff; }
+.words span { display: block; color: var(--grey); }
+.words span:nth-child(2) { color: var(--muted); }
+.words span:nth-child(3) { color: var(--text); }
 .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
 .stack dt { font: 500 12px/1.6 var(--mono); color: var(--faint); margin-bottom: 8px; }
 
