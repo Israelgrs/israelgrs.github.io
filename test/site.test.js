@@ -103,3 +103,13 @@ test('a product lights edges between its pieces, a piece lights its own edges', 
 test('every piece says where it was used', () => {
   nodes.forEach((n) => assert.ok(Object.keys(n.usedIn).length > 0, n.id));
 });
+
+test('backdrop traces never share a point', async () => {
+  const { traces } = await import('../js/widgets/backdrop.js');
+  let seed = 1;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const { lines } = traces(rnd);
+  assert.ok(lines.length > 100);
+  const points = lines.flatMap((d) => d.slice(1).split(' L'));
+  assert.equal(new Set(points).size, points.length);
+});
